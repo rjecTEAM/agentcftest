@@ -1,3 +1,4 @@
+import { verifyAgent } from "./verify-agent.mjs";
 import { build } from "esbuild";
 import { copyFile, mkdir } from "node:fs/promises";
 const revision = process.env.CF_PAGES_COMMIT_SHA;
@@ -15,3 +16,4 @@ for (const [entry, name] of [["worker", "_worker"], ["browser", "check"]]) {
   });
 }
 console.log("Built isolated MCP test for", revision);
+await verifyAgent(revision);

@@ -6,7 +6,9 @@ export async function verifyAgent(revision) {
   const bundle = await build({
     entryPoints: ["smoke/agent-fixture.mjs"], bundle: true, write: false,
     format: "esm", platform: "browser", target: "es2022", keepNames: true,
-    conditions: ["workerd", "worker", "browser"], external: ["cloudflare:*", "node:*"],
+    conditions: ["workerd", "worker", "browser"], external: ["cloudflare:*", "node:*", "path"],
+    // mime-types loads the Node path builtin through CommonJS.
+    banner: { js: 'import { createRequire } from "node:module"; const require = createRequire("/agent.mjs");' },
     define: { "process.env.NODE_ENV": '"production"' }
   });
   const common = {

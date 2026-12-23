@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>agentcftest · MCP check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#132d36;font:16px/1.5 system-ui,sans-serif}main{max-width:640px;margin:7vh auto;padding:24px}
+header,li,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font-size:14px;font-weight:650}
+a,b{color:#076153}h1{font-size:clamp(30px,6vw,42px);letter-spacing:-.04em;margin:28px 0 4px}code,small{overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace}
+ul{background:white;list-style:none;padding:0 22px;border:1px solid #d4e0e0;border-radius:15px;margin:28px 0 18px}li{padding:15px 0;border-bottom:1px solid #eaf0f0}li:last-child{border:none}
+small{display:block;color:#496064;margin:6px 0 24px}button{background:#09594f;color:white;font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:9px;padding:12px 22px}button:disabled{opacity:.6}footer{color:#496064;font-size:14px}
+</style><script type="module" src="/check.js"></script></head>
+<body><main><header>agentcftest <a id="commit">GitHub</a></header>
+<h1 id="status" role="status">MCP connection test</h1><code id="endpoint">/mcp</code>
+<ul><li>Handshake <b id="connect">—</b></li><li>Protocol ping <b id="ping">—</b></li>
+<li>Tool discovery <b id="list">—</b></li><li>Tool call and commit match <b id="call">—</b></li></ul>
+Test ID <small id="nonce">Each run uses a new random ID.</small>
+<footer><button id="start">Run test</button>Read-only · No business data</footer></main></body></html>
